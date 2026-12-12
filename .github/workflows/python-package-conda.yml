@@ -2,12 +2,12 @@ name: Validate Python source
 on:
   push:
     paths:
-      - 'public/cloudflare-one/static/authenticated-doh.py'
-      - '.github/workflows/python-package-conda.yml'
+      - public/cloudflare-one/static/authenticated-doh.py
+      - .github/workflows/python-package-conda.yml
   pull_request:
     paths:
-      - 'public/cloudflare-one/static/authenticated-doh.py'
-      - '.github/workflows/python-package-conda.yml'
+      - public/cloudflare-one/static/authenticated-doh.py
+      - .github/workflows/python-package-conda.yml
   workflow_dispatch:
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Validate Python syntax
         run: python -m py_compile public/cloudflare-one/static/authenticated-doh.py
