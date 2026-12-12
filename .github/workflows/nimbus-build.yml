@@ -9,15 +9,12 @@ name: Nimbus Build
 # wait on it, and are never blocked by Nimbus-specific breakage (unported
 # components, icon gaps, Sätteri quirks, etc.). Keep this OUT of the repo's
 # required status checks until the cutover PR (Epic G1).
+
 on:
-  
   pull_request:
-  workflow_dispatch:
-
-
-
     branches:
       - production
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -98,9 +95,8 @@ jobs:
           path: dist-nimbus
           if-no-files-found: ignore
 
-      # The build log is the whole point of a drift check when it fails —
-      # capture it (don't discard to /tmp like ci.yml does) so a failed
-      # Nimbus build is inspectable from the run's artifacts.
+      # The build log is the whole point of a drift check when it fails — capture
+      # it (don't discard to /tmp like ci.yml does) so a failed Nimbus build is inspectable.
       - name: Upload Nimbus build log
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
